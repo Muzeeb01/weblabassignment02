@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Student Registration</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main>
+<section class="card" id="formCard">
+<h1>Student Registration</h1>
+<ol class="steps"><li class="on">Personal</li><li>Academic</li><li>Confirm</li></ol>
+<form id="regForm" action="api/submit.php" method="post" novalidate>
+<fieldset class="step">
+<label for="name">Full name</label>
+<input type="text" id="name" name="name" maxlength="60" autocomplete="name" value="Mohammed Muzeeb">
+<label for="email">Email</label>
+<input type="email" id="email" name="email" maxlength="100" autocomplete="email" value="muzzushaik2006@gmail.com">
+<label for="phone">Mobile number (10 digits)</label>
+<input type="tel" id="phone" name="phone" maxlength="10" autocomplete="tel-national" value="9663333244">
+<label for="dob">Date of birth</label>
+<input type="date" id="dob" name="dob" value="2006-09-19">
+</fieldset>
+<fieldset class="step" hidden>
+<label for="usn">USN</label>
+<input type="text" id="usn" name="usn" maxlength="10" value="1HM24CR054">
+<label for="branch">Branch</label>
+<select id="branch" name="branch">
+<option value="">Select</option><option selected>CSE</option><option>ISE</option><option>ECE</option>
+<option>ME</option><option>CV</option>
+</select>
+<label for="semester">Semester</label>
+<select id="semester" name="semester">
+<option value="">Select</option><option>1</option><option>2</option><option>3</option>
+<option>4</option><option selected>5</option><option>6</option><option>7</option><option>8</option>
+</select>
+</fieldset>
+<fieldset class="step" hidden>
+<label for="address">Address</label>
+<textarea id="address" name="address" rows="3" maxlength="250">Chittwadgi Hospet</textarea>
+<label class="check"><input type="checkbox" name="agree" value="yes"> I confirm that the
+details are correct</label>
+</fieldset>
+<div id="errors" role="alert"></div>
+<div class="actions">
+<button type="button" class="btn ghost" id="back" hidden>Back</button>
+<button type="button" class="btn" id="next">Next</button>
+<button type="submit" class="btn" id="send" hidden>Register</button>
+</div>
+</form>
+</section>
+<section class="card slip" id="result" hidden>
+<p class="stamp">Registered</p>
+<h1>Registration Slip</h1>
+<p id="regInfo"></p>
+<table><tbody id="details"></tbody></table>
+<div class="actions">
+<button type="button" class="btn" id="print">Print</button>
+<button type="button" class="btn ghost" id="again">New registration</button>
+</div>
+</section>
+</main>
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="js/script.js"></script>
+</body>
+</html>
